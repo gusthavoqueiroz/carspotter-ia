@@ -51,10 +51,13 @@ with mss.mss() as captura:
         frame = cv2.cvtColor(frame, cv2.COLOR_BGRA2BGR)
 
         # Fazendo a detecção de objetos no frame capturado
-        resultados = modelo.predict(
-            frame, 
+        resultados = modelo.track(
+            frame,
+            persist=True,
             classes=CLASSES, 
-            conf=0.1,  
+            conf=0.25,  
+            imgsz=960,
+            tracker="bytetrack.yaml",
             verbose=False
         )
 
